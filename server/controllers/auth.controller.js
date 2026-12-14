@@ -116,7 +116,7 @@ const signin = async (req, res) => {
     res.cookie('t', token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       path: '/',
       maxAge: 60 * 60 * 1000
     })
@@ -141,7 +141,7 @@ const signout = (req, res) => {
   res.clearCookie('t', {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
     path: '/'
   })
 

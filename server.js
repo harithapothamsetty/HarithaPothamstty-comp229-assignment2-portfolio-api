@@ -1,10 +1,21 @@
 import 'dotenv/config'
 import express from 'express'
+import cors from 'cors'
 import mongoose from 'mongoose'
 import config from './config/config.js'
 import portfolioApp from './server/express.js'
 
 const app = express()
+
+app.use(
+  cors({
+    origin: [
+      'https://haritha-react-portfolio-2026.vercel.app',
+      'http://localhost:5173'
+    ],
+    credentials: true
+  })
+)
 
 mongoose.Promise = global.Promise
 
