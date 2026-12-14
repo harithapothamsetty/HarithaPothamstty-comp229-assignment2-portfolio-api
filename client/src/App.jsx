@@ -242,6 +242,8 @@ function App() {
               useful and clear.
             </p>
 
+            <p className="hero-text">Update: this portfolio now deploys automatically through GitHub and Vercel.</p>
+
             <button
               className="primary-button"
               type="button"
